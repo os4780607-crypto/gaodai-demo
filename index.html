@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>高代速通体验 · 线性代数期末55分通关助手</title>
+  <link id="katex-css" rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/KaTeX/0.16.11/katex.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5d6b7e;
+      --border: #e3e8f2;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      padding-bottom: 84px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto 10px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .score-panel { max-width: 720px; margin: 0 auto; }
+
+    .score-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .score-val { font-weight: 800; font-size: 17px; color: var(--primary); }
+    .score-val.safe { color: var(--success); }
+
+    .score-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .score-badge.passed { background: var(--success-soft); color: var(--success); }
+
+    .progress-track {
+      position: relative;
+      height: 12px;
+      background: #e5eaf3;
+      border-radius: 999px;
+      overflow: visible;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.passed { background: linear-gradient(90deg, #22c55e, #16a34a); }
+
+    .marker {
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 20px;
+      background: #ef4444;
+      z-index: 2;
+    }
+
+    .marker.safe70 { background: #16a34a; }
+
+    .marker-label {
+      position: absolute;
+      top: 16px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #dc2626;
+    }
+
+    .marker.safe70 .marker-label { color: #16a34a; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+    .section-tip {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .demo-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .module-card:active { transform: scale(0.99); }
+    .module-card.mastered { border-color: #86efac; background: linear-gradient(180deg, #ffffff 0%, #f5fdf7 100%); }
+    .module-card.retry { border-color: #fca5a5; background: linear-gradient(180deg, #ffffff 0%, #fef6f6 100%); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pill-score { background: var(--primary-soft); color: var(--primary); }
+    .pill-hit { background: #fff7ed; color: #ea580c; }
+    .pill-status-todo { background: #f1f5f9; color: var(--muted); }
+    .pill-status-done { background: var(--success-soft); color: var(--success); }
+    .pill-status-retry { background: var(--danger-soft); color: var(--danger); }
+
+    .card-signal { font-size: 13px; color: var(--muted); }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .detail-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-heading {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .concept-toggle {
+      width: 100%;
+      text-align: left;
+      border: 1px dashed #93c5fd;
+      background: #f8fbff;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .concept-body {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #2c3748;
+      display: none;
+    }
+
+    .concept-body.open { display: block; }
+
+    .concept-def-block {
+      background: #f8fafc;
+      border-left: 3px solid #2563eb;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .concept-intuit-block {
+      background: #fefce8;
+      border-left: 3px solid #eab308;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .step-header {
+      width: 100%;
+      border: none;
+      background: #f8fafc;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-header .hint-tag {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .step-body {
+      padding: 10px 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      display: none;
+    }
+
+    .step-body.open { display: block; }
+
+    .trap-box {
+      margin-top: 12px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      color: #991b1b;
+    }
+
+    .mode-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+
+    .mode-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quiz-q { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .quiz-stem { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 9px 11px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+
+    .quiz-explain {
+      margin-top: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .problem-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success); color: #fff; flex: 1; }
+    .btn-danger { background: #fff; color: var(--danger); border: 1px solid #fca5a5; flex: 1; }
+
+    .problem-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    .solution-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .solution-box.open { display: block; }
+    .verdict-row { display: flex; gap: 10px; margin-top: 8px; }
+
+    .katex { font-size: 1.03em; }
+    .math-block { overflow-wrap: break-word; }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 2px;
+      margin: 8px 0 !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    .feat-tag {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .feat-tag.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .heat-row { margin-bottom: 12px; }
+    .heat-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; gap: 8px; }
+    .heat-bar-bg { height: 10px; background: #edf1f8; border-radius: 999px; overflow: hidden; }
+    .heat-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f97316, #ef4444); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .textarea { min-height: 76px; resize: vertical; }
+
+    .hw-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hw-item:last-child { border-bottom: none; }
+    .hw-check { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--success); flex-shrink: 0; }
+    .hw-main { flex: 1; min-width: 0; }
+    .hw-title { font-size: 14px; font-weight: 600; word-break: break-word; }
+    .hw-item.done .hw-title { text-decoration: line-through; color: var(--muted); }
+    .hw-sub { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+
+    .empty-msg { text-align: center; color: var(--muted); font-size: 13.5px; padding: 20px 10px; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand-pill">🧮 高代速通体验</div>
+      <button class="reset-btn" onclick="resetProgress()">重置进度</button>
+    </div>
+    <div class="score-panel">
+      <div class="score-meta">
+        <span>已锁定稳拿分：<span id="score-val" class="score-val">0</span> / <span id="score-max">75</span> 分</span>
+        <span id="score-badge" class="score-badge">距55分稳捞线还差 55 分</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        <div id="marker-55" class="marker" style="left: 73%"><span class="marker-label">55分(捞线)</span></div>
+        <div id="marker-70" class="marker safe70" style="left: 93%"><span class="marker-label">70分(稳)</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="study" onclick="switchTab('study')">
+      <span class="nav-ico">🎯</span><span>刷题拿分</span>
+    </button>
+    <button class="nav-btn" data-tab="diagnose" onclick="switchTab('diagnose')">
+      <span class="nav-ico">🔍</span><span>题型快诊</span>
+    </button>
+    <button class="nav-btn" data-tab="predict" onclick="switchTab('predict')">
+      <span class="nav-ico">📊</span><span>预测概念</span>
+    </button>
+    <button class="nav-btn" data-tab="homework" onclick="switchTab('homework')">
+      <span class="nav-ico">📚</span><span>课后勾题</span>
+    </button>
+  </nav>
+
+  <script id="math-engine">
+  (function (global) {
+    'use strict';
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a || 1;
+    }
+
+    function reduceFrac(n, d) {
+      if (d === 0) throw new Error('Zero denominator');
+      if (n === 0) return { n: 0, d: 1 };
+      const sign = d < 0 ? -1 : 1;
+      n *= sign;
+      d *= sign;
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+
+    function fracTex(n, d) {
+      const r = reduceFrac(n, d);
+      if (r.n === 0) return '0';
+      if (r.d === 1) return String(r.n);
+      if (r.n < 0) return `-\\frac{${-r.n}}{${r.d}}`;
+      return `\\frac{${r.n}}{${r.d}}`;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function matTex(M) {
+      return '\\begin{pmatrix}' + M.map(row => row.join(' & ')).join(' \\\\ ') + '\\end{pmatrix}';
+    }
+
+    function vecTex(v) {
+      return `(${v.join(',\\ ')})^T`;
+    }
+
+    function matMul(A, B) {
+      const m = A.length, k = A[0].length, n = B[0].length;
+      const C = Array.from({ length: m }, () => Array(n).fill(0));
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j < n; j++) {
+          let s = 0;
+          for (let t = 0; t < k; t++) s += A[i][t] * B[t][j];
+          C[i][j] = s;
+        }
+      }
+      return C;
+    }
+
+    function matVec(A, v) {
+      return A.map(row => row.reduce((s, val, idx) => s + val * v[idx], 0));
+    }
+
+    function det2(a, b, c, d) {
+      return a * d - b * c;
+    }
+
+    function det3(M) {
+      return (
+        M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) -
+        M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) +
+        M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
+      );
+    }
+
+    function inv3Int(M) {
+      const d = det3(M);
+      if (d !== 1 && d !== -1) throw new Error('Matrix is not unimodular: det=' + d);
+      const cof = [
+        [
+          det2(M[1][1], M[1][2], M[2][1], M[2][2]),
+          -det2(M[1][0], M[1][2], M[2][0], M[2][2]),
+          det2(M[1][0], M[1][1], M[2][0], M[2][1])
+        ],
+        [
+          -det2(M[0][1], M[0][2], M[2][1], M[2][2]),
+          det2(M[0][0], M[0][2], M[2][0], M[2][2]),
+          -det2(M[0][0], M[0][1], M[2][0], M[2][1])
+        ],
+        [
+          det2(M[0][1], M[0][2], M[1][1], M[1][2]),
+          -det2(M[0][0], M[0][2], M[1][0], M[1][2]),
+          det2(M[0][0], M[0][1], M[1][0], M[1][1])
+        ]
+      ];
+      // Transpose of cofactor divided by d
+      const inv = Array.from({ length: 3 }, (_, i) =>
+        Array.from({ length: 3 }, (_, j) => (cof[j][i] / d) || 0)
+      );
+      return inv;
+    }
+
+    function formatLinear(coeffs, vars) {
+      const parts = [];
+      for (let i = 0; i < coeffs.length; i++) {
+        const c = coeffs[i];
+        const v = vars[i];
+        if (c === 0) continue;
+        const absC = Math.abs(c);
+        const term = v ? (absC === 1 ? v : `${absC}${v}`) : `${absC}`;
+        if (parts.length === 0) {
+          parts.push(c < 0 ? `-${term}` : term);
+        } else {
+          parts.push(c < 0 ? `- ${term}` : `+ ${term}`);
+        }
+      }
+      return parts.length ? parts.join(' ') : '0';
+    }
+
+    function shiftTerm(varName, c) {
+      if (c === 0) return varName;
+      return c > 0 ? `${varName}-${c}` : `${varName}+${-c}`;
+    }
+
+    function quadPolyTex(b, c) {
+      // x^2 + b x + c
+      return formatLinear([1, b, c], ['x^2', 'x', '']);
+    }
+
+    function buildUnimodular3(diagChoices, offRange) {
+      const L = [
+        [1, 0, 0],
+        [pick(offRange), 1, 0],
+        [pick(offRange), pick(offRange), 1]
+      ];
+      const U = [
+        [pick(diagChoices), pick(offRange), pick(offRange)],
+        [0, pick(diagChoices), pick(offRange)],
+        [0, 0, pick(diagChoices)]
+      ];
+      return matMul(L, U);
+    }
+
+    function isIdentity3(M) {
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          if (M[i][j] !== (i === j ? 1 : 0)) return false;
+        }
+      }
+      return true;
+    }
+
+    function buildNonTrivialUnimodular3(offRange) {
+      for (let t = 0; t < 20; t++) {
+        const M = buildUnimodular3([1, -1], offRange || [-1, 0, 1]);
+        if (!isIdentity3(M)) return M;
+      }
+      return [[1, 1, 0], [0, 1, 1], [0, 0, 1]];
+    }
+
+    function genLa1() {
+      const l21 = pick([-2, -1, 1, 2]);
+      const l32 = pick([-2, -1, 1, 2]);
+      const l31 = pick([-1, 0, 1]);
+      const posDef = Math.random() < 0.55;
+      const d1 = pick([1, 2, 3]);
+      let d2 = pick([1, 2, 3]);
+      let d3 = pick([1, 2, 3]);
+      if (!posDef) {
+        if (Math.random() < 0.5) d2 = pick([-1, -2]);
+        else d3 = pick([-1, -2]);
+      }
+      const L = [
+        [1, 0, 0],
+        [l21, 1, 0],
+        [l31, l32, 1]
+      ];
+      const D = [
+        [d1, 0, 0],
+        [0, d2, 0],
+        [0, 0, d3]
+      ];
+      const Lt = [
+        [1, l21, l31],
+        [0, 1, l32],
+        [0, 0, 1]
+      ];
+      const A = matMul(matMul(L, D), Lt);
+      const qTerms = formatLinear(
+        [A[0][0], 2 * A[0][1], 2 * A[0][2], A[1][1], 2 * A[1][2], A[2][2]],
+        ['x_1^2', 'x_1x_2', 'x_1x_3', 'x_2^2', 'x_2x_3', 'x_3^2']
+      );
+      const m1 = A[0][0];
+      const m2 = det2(A[0][0], A[0][1], A[1][0], A[1][1]);
+      const m3 = det3(A);
+      return {
+        question: `判定二次型 $f(x_1,x_2,x_3) = ${qTerms}$ 是否为正定二次型。`,
+        solution: [
+          `1. **写出对称矩阵 $A$**（记住交叉项系数一定要**除以 2**）：$$A = ${matTex(A)}$$`,
+          `2. **依次算一阶、二阶、三阶顺序主子式**：\\n   - $\\Delta_1 = ${m1} ${m1 > 0 ? '> 0' : '\\le 0'}$；\\n   - $\\Delta_2 = \\begin{vmatrix} ${A[0][0]} & ${A[0][1]} \\\\ ${A[1][0]} & ${A[1][1]} \\end{vmatrix} = ${m2} ${m2 > 0 ? '> 0' : '\\le 0'}$；\\n   - $\\Delta_3 = |A| = ${m3} ${m3 > 0 ? '> 0' : '\\le 0'}$。`,
+          `3. **结论**：${posDef ? '全部顺序主子式均大于 $0$，因此该二次型**是正定二次型**。' : '存在顺序主子式不大于 $0$，因此该二次型**不是正定二次型**。'}`
+        ].join('\n'),
+        meta: { A, m1, m2, m3, posDef }
+      };
+    }
+
+    function genLa2() {
+      const A = buildNonTrivialUnimodular3([-1, 0, 1]);
+      const C = buildNonTrivialUnimodular3([-1, 0, 1]);
+      const B = matMul(A, C);
+      const Cinv = inv3Int(C);
+      const Y0 = [pick([-2, -1, 1, 2]), pick([-1, 0, 1]), pick([-1, 1, 2])];
+      const Xans = matVec(C, Y0);
+      const X0 = [pick([-1, 1, 2]), pick([-2, -1, 1]), pick([-1, 0, 1])];
+      const Yans = matVec(Cinv, X0);
+      const delta = matVec(A, X0);
+      const aCols = [0, 1, 2].map(j => `\\alpha_${j+1}=${vecTex([A[0][j], A[1][j], A[2][j]])}`).join(',\\ ');
+      const bCols = [0, 1, 2].map(j => `\\beta_${j+1}=${vecTex([B[0][j], B[1][j], B[2][j]])}`).join(',\\ ');
+      return {
+        question: `给定 $\\mathbb{R}^3$ 的两组基：$${aCols}$ 与 $${bCols}$。\\n（1）求 $\\alpha_1,\\alpha_2,\\alpha_3$ 到 $\\beta_1,\\beta_2,\\beta_3$ 的过渡矩阵 $C$；\\n（2）已知 $\\gamma$ 在 $\\beta$ 下的坐标为 $${vecTex(Y0)}$，求在 $\\alpha$ 下的坐标；\\n（3）已知 $\\delta$ 在 $\\alpha$ 下的坐标为 $${vecTex(X0)}$，求在 $\\beta$ 下的坐标。`,
+        solution: [
+          `1. **拼增广矩阵 $(A\\mid B)$ 做初等行变换化 $(E\\mid C)$**：$$A=${matTex(A)},\\quad B=${matTex(B)}$$ 化简后得过渡矩阵：$$C = A^{-1}B = ${matTex(C)}$$`,
+          `2. **（2）旧坐标 $= C \\times$ 新坐标**：$$X = C${vecTex(Y0)} = ${vecTex(Xans)}$$`,
+          `3. **（3）防算错绝招**：直接算 $\\delta = A X_0 = ${vecTex(delta)}$，再解方程组 $(B\\mid \\delta) \\to (E\\mid Y)$（等价于 $C^{-1}X_0$），得：$$Y = ${vecTex(Yans)}$$`
+        ].join('\n'),
+        meta: { A, B, C, Cinv, Y0, Xans, X0, Yans, delta }
+      };
+    }
+
+    function genLa3() {
+      let a1, a2, a3, b1, b2, b3;
+      do {
+        a1 = randInt(-3, 3); a2 = randInt(-3, 3); a3 = randInt(-3, 3);
+        b1 = randInt(-3, 3); b2 = randInt(-3, 3); b3 = randInt(-3, 3);
+      } while ((a1 === 0 && a2 === 0 && a3 === 0) || (b1 === 0 && b2 === 0 && b3 === 0));
+      const R = [
+        [1, 0, a1, a2, a3],
+        [0, 1, b1, b2, b3]
+      ];
+      const k1 = pick([-2, -1, 1, 2]);
+      const k2 = pick([-2, -1, 1, 2]);
+      const P = [
+        [1, k1],
+        [k2, 1 + k1 * k2]
+      ];
+      const M = matMul(P, R);
+      const vars = ['x_1', 'x_2', 'x_3', 'x_4', 'x_5'];
+      const eq1 = formatLinear(M[0], vars) + ' = 0';
+      const eq2 = formatLinear(M[1], vars) + ' = 0';
+      const xi1 = [-a1, -b1, 1, 0, 0];
+      const xi2 = [-a2, -b2, 0, 1, 0];
+      const xi3 = [-a3, -b3, 0, 0, 1];
+      return {
+        question: `求齐次线性方程组 $\\begin{cases} ${eq1} \\\\ ${eq2} \\end{cases}$ 的解空间的一组基和维数。`,
+        solution: [
+          `1. **列系数矩阵并做初等行变换化行最简形**：$$M = ${matTex(M)} \\xrightarrow{\\text{初等行变换}} ${matTex(R)}$$`,
+          `2. **算维数**：秩 $r=2$，未知数 $n=5$，所以解空间维数 $= 5 - 2 = 3$。`,
+          `3. **写出基础解系**：令自由未知量 $(x_3,x_4,x_5)$ 轮流取 $(1,0,0),(0,1,0),(0,0,1)$，回代得一组基：$$\\xi_1=${vecTex(xi1)},\\quad \\xi_2=${vecTex(xi2)},\\quad \\xi_3=${vecTex(xi3)}$$`
+        ].join('\n'),
+        meta: { M, R, xi1, xi2, xi3 }
+      };
+    }
+
+    function genLa4() {
+      const kind = pick([0, 1]);
+      if (kind === 0) {
+        const E = buildNonTrivialUnimodular3([-1, 0, 1]);
+        const T = buildNonTrivialUnimodular3([-1, 0, 1]);
+        const H = matMul(E, T);
+        const eCols = [0, 1, 2].map(j => `\\varepsilon_${j+1}=${vecTex([E[0][j], E[1][j], E[2][j]])}`).join(',\\ ');
+        const hCols = [0, 1, 2].map(j => `\\eta_${j+1}=${vecTex([H[0][j], H[1][j], H[2][j]])}`).join(',\\ ');
+        return {
+          question: `给定 $P^3$ 的两组基：$${eCols}$ 与 $${hCols}$。定义线性变换 $\\mathcal{A}(\\varepsilon_i)=\\eta_i\\ (i=1,2,3)$。求：（1）$\\varepsilon\\to\\eta$ 的过渡矩阵 $T$；（2）$\\mathcal{A}$ 在 $\\varepsilon$ 下的矩阵；（3）$\\mathcal{A}$ 在 $\\eta$ 下的矩阵。`,
+          solution: [
+            `1. **求过渡矩阵 $T$**：对 $(E\\mid H)$ 做初等行变换化左边为单位阵，得：$$T = E^{-1}H = ${matTex(T)}$$`,
+            `2. **$\\mathcal{A}$ 在 $\\varepsilon$ 下的矩阵**：因为 $\\mathcal{A}(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)=(\\eta_1,\\eta_2,\\eta_3)=(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)T$，直接得 $A = T$。`,
+            `3. **$\\mathcal{A}$ 在 $\\eta$ 下的矩阵（秒杀彩蛋）**：套公式 $B = T^{-1}AT = T^{-1}\\cdot T\\cdot T = T$！三问答案都是同一个矩阵 $T$！`
+          ].join('\n'),
+          meta: { kind, E, H, T, A: T, B: T }
+        };
+      }
+      const T = buildNonTrivialUnimodular3([-1, 0, 1]);
+      const Tinv = inv3Int(T);
+      const A = [
+        [pick([0, 1, 2]), pick([-1, 0, 1]), pick([0, 1])],
+        [pick([-1, 0, 1]), pick([1, 2, -1]), pick([-1, 0, 1])],
+        [0, pick([-1, 0, 1]), pick([1, 2])]
+      ];
+      const B = matMul(matMul(Tinv, A), T);
+      return {
+        question: `已知线性变换 $\\mathcal{A}$ 在基 $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ 下的矩阵为 $A=${matTex(A)}$，且由基 $\\varepsilon$ 到基 $\\eta$ 的过渡矩阵为 $T=${matTex(T)}$，求 $\\mathcal{A}$ 在基 $\\eta_1,\\eta_2,\\eta_3$ 下的矩阵 $B$。`,
+        solution: [
+          `1. **套死公式**：$B = T^{-1} A T$（注意 $T^{-1}$ 在左边，$T$ 在右边！）。`,
+          `2. **对 $(T\\mid E)$ 做初等行变换求逆**：$$T^{-1} = ${matTex(Tinv)}$$`,
+          `3. **矩阵连乘**：$$B = T^{-1}AT = ${matTex(B)}$$`
+        ].join('\n'),
+        meta: { kind, T, Tinv, A, B }
+      };
+    }
+
+    function genLa5() {
+      const pool = [-2, -1, 0, 1, 2, 3];
+      // pick 3 distinct eigenvalues
+      const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+      const [l1, l2, l3] = shuffled.slice(0, 3).sort((a, b) => a - b);
+      const P = buildNonTrivialUnimodular3([-1, 0, 1]);
+      const Pinv = inv3Int(P);
+      const Lambda = [
+        [l1, 0, 0],
+        [0, l2, 0],
+        [0, 0, l3]
+      ];
+      const A = matMul(matMul(P, Lambda), Pinv);
+      const p1 = [P[0][0], P[1][0], P[2][0]];
+      const p2 = [P[0][1], P[1][1], P[2][1]];
+      const p3 = [P[0][2], P[1][2], P[2][2]];
+      return {
+        question: `求矩阵 $A = ${matTex(A)}$ 的全部特征值与特征向量，并写出可逆矩阵 $P$ 使 $P^{-1}AP=\\Lambda$ 为对角阵。`,
+        solution: [
+          `1. **算特征多项式 $|\\lambda E - A| = 0$**：展开化简分解为 $(\\lambda - (${l1}))(\\lambda - (${l2}))(\\lambda - (${l3})) = 0$，得三个互异特征值：$\\lambda_1=${l1},\\ \\lambda_2=${l2},\\ \\lambda_3=${l3}$。`,
+          `2. **分别解 $(\\lambda_i E - A)x = 0$ 求特征向量**（可差非零常数倍）：\\n   - $\\lambda_1=${l1}$ 对应特征向量 $k_1${vecTex(p1)}\\ (k_1\\ne 0)$；\\n   - $\\lambda_2=${l2}$ 对应特征向量 $k_2${vecTex(p2)}\\ (k_2\\ne 0)$；\\n   - $\\lambda_3=${l3}$ 对应特征向量 $k_3${vecTex(p3)}\\ (k_3\\ne 0)$。`,
+          `3. **拼成可逆矩阵 $P$**：$$P = ${matTex(P)},\\quad P^{-1}AP = ${matTex(Lambda)}$$`
+        ].join('\n'),
+        meta: { A, P, Pinv, Lambda, l1, l2, l3, p1, p2, p3 }
+      };
+    }
+
+    global.MathEngine = {
+      gcd, reduceFrac, fracTex, matTex, vecTex, matMul, matVec, det2, det3, inv3Int, formatLinear,
+      generators: {
+        'la-1': genLa1,
+        'la-2': genLa2,
+        'la-3': genLa3,
+        'la-4': genLa4,
+        'la-5': genLa5
+      }
+    };
+  })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script id="app-main">
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'gaodai_demo_v1';
+    const SUBJECT_CFG = { name: '高代速通体验', passLine: 55, safeLine: 70, maxScore: 75 };
+    const MODULES = [{"id":"la-1","subject":"la","title":"1. 判定二次型是否正定","points":12,"hitRate":95,"signal":"看到“二次型 $f(x_1,x_2,x_3)=\\dots$ + 判定是否正定”","tags":["二次型","正定判定","顺序主子式"],"predictNote":"高代第1大白送分题！只要不漏“除以2”，三步算三个行列式稳拿全分！","concept":"正定二次型在几何上就是一个“碗底朝下的三维大碗”，不管往哪个方向走高度都大于0。代数上最省力的检验法就是**赫尔维茨定理**：把二次型写成对称矩阵后，从左上角 $1\\times 1$ 到 $3\\times 3$ 的三个方块行列式全部严格大于0，碗就一定是正的！","steps":[{"title":"第1步：写对称矩阵 $A$（死盯交叉项除以2！）","body":"平方项 $a x_i^2$ 系数直接填主对角线；交叉项 $2b x_i x_j$ 把系数 **除以 2**，拆成两个 $b$ 分别填 $(i,j)$ 和 $(j,i)$ 位置。"},{"title":"第2步：算三个顺序主子式 $\\Delta_1,\\Delta_2,\\Delta_3$","body":"$\\Delta_1=a_{11}$；$\\Delta_2=a_{11}a_{22}-a_{12}^2$；$\\Delta_3=|A|$（用沙路法或按行展开算三阶行列式）。"},{"title":"第3步：直接下结论","body":"全严格大于 $0$（$>0$）$\\implies$ 正定；只要有一个 $\\le 0$ $\\implies$ 非正定。"}],"trap":"90%扣分原因：**交叉项忘记除以2**！比如 $-4x_1x_2$ 必须在 $(1,2)$ 和 $(2,1)$ 都填 $-2$，不是填 $-4$！还有 $3\\times 3$ 行列式正负号要细心核对两遍。","original":{"question":"【高代母题 1】判定二次型 $f(x_1,x_2,x_3)=3x_1^2-4x_1x_2+2x_2^2-4x_2x_3+7x_3^2$ 是否为正定二次型。","solution":"1. $A=\\begin{pmatrix}3&-2&0\\\\-2&2&-2\\\\0&-2&7\\end{pmatrix}$。\n2. $\\Delta_1=3>0$；$\\Delta_2=3\\times 2-(-2)^2=2>0$；$\\Delta_3=|A|=3(14-4)-(-2)(-14)=30-28=2>0$。\n3. 全部 $>0$，是正定二次型。"},"quiz":[{"stem":"二次型 $f=2x_1^2 + 6x_1x_2 + 5x_2^2 - 4x_2x_3 + x_3^2$ 的矩阵第一行第三列 $a_{13}$ 和第一行第二列 $a_{12}$ 分别是？","options":["$a_{13}=0,\\ a_{12}=6$","$a_{13}=0,\\ a_{12}=3$","$a_{13}=-2,\\ a_{12}=3$"],"answer":1,"explain":"式子里没有 $x_1x_3$ 项，故 $a_{13}=0$；$6x_1x_2$ 除以2拆成对称两个 $3$，故 $a_{12}=3$。"},{"stem":"如果算出来 $\\Delta_1=2,\\ \\Delta_2=0,\\ \\Delta_3=5$，这个二次型正定吗？","options":["正定","不正定（因为 $\\Delta_2=0$ 没有严格大于0）","无法判断"],"answer":1,"explain":"正定要求**全部顺序主子式严格大于 0**，等于 0 只能叫半正定，不是正定！"}]},{"id":"la-2","subject":"la","title":"2. 过渡矩阵与坐标变换","points":18,"hitRate":98,"signal":"看到“给定两组基 $\\alpha,\\beta$ + 求过渡矩阵 $C$ + 求坐标”","tags":["两组基","过渡矩阵","坐标变换"],"predictNote":"高代分值最肥的核心母题！把初等行变换练稳这一道题就能吃18分！","concept":"同一个向量在空间里没动，只是换了尺子（基）。基变长了，坐标数字反而要变小——所以**过渡矩阵 $C$ 是“旧基 $\\times C =$ 新基”，而坐标公式恰恰反过来：“旧坐标 $= C \\times$ 新坐标”**！","steps":[{"title":"第1步：列向量竖着拼成矩阵 $A$ 和 $B$","body":"千万记住：**向量一定是竖着放成一列**！不要横着放！"},{"title":"第2步：$(A\\mid B)$ 初等行变换化左边为单位阵","body":"因为 $(\\beta_1,\\beta_2,\\beta_3)=(\\alpha_1,\\alpha_2,\\alpha_3)C$，左边把 $A$ 化成 $E$，右边直接出来就是 $C=A^{-1}B$！"},{"title":"第3步：已知新坐标求旧坐标：$X=CY$","body":"直接拿刚算出的 $C$ 左乘坐标列向量即可。"},{"title":"第4步：已知旧坐标求新坐标（神技避坑！）","body":"别傻算 $C^{-1}$！直接算 $\\delta = A X$（原向量），再对 $(B\\mid \\delta)$ 做初等行变换解出 $Y$，数字小三倍还不算错！"}],"trap":"两大高频翻车点：① 把向量横着写进矩阵；② 弄反 $X=CY$ 和 $Y=CX$！口诀：**“旧基乘 $C$ 得新基，旧坐标等于 $C$ 乘新坐标”**，两个“旧”在左边和右边正好对应！","original":{"question":"【高代母题 2】$\n\\alpha_1=(1,2,1)^T,\\alpha_2=(2,3,3)^T,\\alpha_3=(3,7,1)^T$；$\\beta_1=(3,1,4)^T,\\beta_2=(5,2,1)^T,\\beta_3=(1,1,-6)^T$。（1）求 $\\alpha\\to\\beta$ 过渡矩阵 $C$；（2）$\\beta$ 下坐标 $(1,-1,0)^T$ 求 $\\alpha$ 下坐标；（3）$\\alpha$ 下坐标 $(1,-1,0)^T$ 求 $\\beta$ 下坐标。","solution":"（1）对 $(A\\mid B)$ 做行变换得 $C=\\begin{pmatrix}-27&-71&-41\\\\9&20&9\\\\4&12&8\\end{pmatrix}$。\n（2）$X=C(1,-1,0)^T=(44,-11,-8)^T$。\n（3）算 $\\delta=\\alpha_1-\\alpha_2=(-1,-1,-2)^T$，解 $(B\\mid\\delta)$ 得 $Y=(-6,4,-3)^T$。"},"quiz":[{"stem":"设 $\\alpha$ 到 $\\beta$ 的过渡矩阵是 $C$（即 $B=AC$），已知向量在 $\\beta$ 下的坐标是 $Y$，在 $\\alpha$ 下的坐标 $X$ 等于？","options":["$X = C Y$","$X = C^{-1} Y$","$X = Y^T C$"],"answer":0,"explain":"口诀：“旧基乘C得新基，旧坐标=C乘新坐标”。$\\alpha$ 是旧基，所以 $X=CY$！"},{"stem":"拼增广矩阵求过渡矩阵时，向量 $\\alpha_1=(1,2,1)^T$ 应该怎么放进 $A$ 里？","options":["横着放在第一行","竖着放在第一列","无所谓"],"answer":1,"explain":"必须**竖着放成列**！因为 $B=AC$ 是矩阵右乘，右乘的规则对应列向量的线性组合。"}]},{"id":"la-3","subject":"la","title":"3. 齐次方程组解空间的基和维数","points":15,"hitRate":95,"signal":"看到“求齐次线性方程组的解空间 / 核 $\\operatorname{Ker}$ 的一组基和维数”","tags":["齐次方程组","解空间基与维数","行最简形"],"predictNote":"不仅本身考大题，还是第5题求特征向量的前置基本功，必须100%拿下！","concept":"方程越多约束越死，自由度就越少。如果有 $n$ 个未知数，化完行最简形只剩下 $r$ 个有效方程，那就还剩 $n-r$ 个“自由开关”（自由未知量）。让开关轮流打开一个、其余关掉，得到的解就是一组基！","steps":[{"title":"第1步：写系数矩阵，初等行变换化成“行最简形”","body":"不仅要化梯形，还要把每个主元（首非零元）化为 $1$，且主元所在列的其余元素全消成 $0$。"},{"title":"第2步：直接报维数","body":"维数 $= n - r(A)$（未知数个数减去非零行数）。"},{"title":"第3步：自由未知量轮流取单位向量","body":"把不是主元的列设为自由未知量，轮流取 $(1,0,\\dots), (0,1,\\dots)$，移项写出基础解系。"}],"trap":"移项时**别忘变号**！行最简形里如果写着 $1\\cdot x_1 + 4 x_5 = 0$，回代时 $x_1 = -4 x_5$！还有别数错未知数个数 $n$（题目没出现的 $x_4$ 系数是 $0$，也要算进总未知数里！）。","original":{"question":"【高代母题 3】求齐次线性方程组 $\\begin{cases}2x_1+x_2-x_3+x_4-3x_5=0 \\\\ x_1+x_2-x_3+x_5=0\\end{cases}$ 的解空间的一组基和维数。","solution":"1. 行最简形：$\\begin{pmatrix}1&0&0&1&-4\\\\0&1&-1&-1&5\\end{pmatrix}$，秩 $r=2$。\n2. 维数 $= 5 - 2 = 3$。\n3. 令 $(x_3,x_4,x_5)$ 轮流取标准单位向量，得基：$\\xi_1=(0,1,1,0,0)^T,\\ \\xi_2=(-1,1,0,1,0)^T,\\ \\xi_3=(4,-5,0,0,1)^T$。"},"quiz":[{"stem":"5元齐次线性方程组化简后行最简形有 2 个非零行，解空间的维数是？","options":["$2$","$3$","$5$"],"answer":1,"explain":"解空间维数 $= n - r = 5 - 2 = 3$！"},{"stem":"如果求线性变换的值域 $\\operatorname{Im}\\mathcal{A}$ 的基和维数，应该看矩阵 $A$ 的？","options":["行最简形的自由未知量","极大线性无关列向量组（维数等于秩 $r(A)$）","特征值"],"answer":1,"explain":"$\\operatorname{Ker}$ 的维数是 $n-r$（基础解系），$\\operatorname{Im}$ 的维数是 $r$（原矩阵的极大无关列组）！"}]},{"id":"la-4","subject":"la","title":"4. 线性变换在不同基下的矩阵","points":15,"hitRate":95,"signal":"看到“定义线性变换 $\\mathcal{A}(\\varepsilon_i)=\\dots$，求在基 $\\varepsilon$ 和基 $\\eta$ 下的矩阵”","tags":["线性变换","不同基下矩阵","相似变换"],"predictNote":"高代期中/期末绝对压轴重点！记死那个“$A=T\\implies B=T$”的彩蛋省一半时间！","concept":"同一个线性变换（比如“逆时针转90度”），在不同的坐标系下写出来的矩阵长得不一样，但本质是**相似矩阵**，换算桥梁永远是 $B = T^{-1} A T$（其中 $T$ 是旧基到新基的过渡矩阵）。","steps":[{"title":"第1步：先求旧基 $\\varepsilon$ 到新基 $\\eta$ 的过渡矩阵 $T$","body":"对 $(E\\mid H)$ 做初等行变换化成 $(I\\mid T)$，即 $T=E^{-1}H$。"},{"title":"第2步：写出 $\\mathcal{A}$ 在 $\\varepsilon$ 下的矩阵 $A$","body":"如果题目定义 $\\mathcal{A}(\\varepsilon_i)=\\eta_i$，那直接不用算：**$A = T$**！如果给了具体表达式，把 $\\mathcal{A}(\\varepsilon_i)$ 在 $\\varepsilon$ 下的坐标**竖着写进 $A$ 的第 $i$ 列**。"},{"title":"第3步：求 $\\mathcal{A}$ 在 $\\eta$ 下的矩阵 $B$","body":"套相似公式 $B = T^{-1} A T$。若第2步 $A=T$，直接化简成 **$B = T^{-1}TT = T$** 秒杀！"}],"trap":"一定分清 $T^{-1}$ 在左还是在右！口诀：**“$\\varepsilon$ 到 $\\eta$ 过渡是 $T$，新矩阵 $B = T^{-1} A T$”**，谁在后面谁不加逆，$T$ 永远在右边！","original":{"question":"【高代母题 4】$\n\\varepsilon_1=(1,-1,0)^T,\\varepsilon_2=(0,2,-1)^T,\\varepsilon_3=(0,1,-1)^T$；$\\eta_1=(1,1,-1)^T,\\eta_2=(0,3,-2)^T,\\eta_3=(1,0,-1)^T$，定义 $\\mathcal{A}(\\varepsilon_i)=\\eta_i$。（1）求过渡矩阵；（2）求 $\\mathcal{A}$ 在 $\\varepsilon$ 下的矩阵；（3）求 $\\mathcal{A}$ 在 $\\eta$ 下的矩阵。","solution":"（1）$(E\\mid H)$ 化简得 $T=\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix}$。\n（2）因 $\\mathcal{A}(\\varepsilon)=\\eta=\\varepsilon T$，故 $A=T$。\n（3）$B=T^{-1}AT=T^{-1}TT=T$。三问答案全同！"},"quiz":[{"stem":"已知 $\\mathcal{A}$ 在 $\\varepsilon$ 下的矩阵是 $A$，由 $\\varepsilon$ 到 $\\eta$ 的过渡矩阵是 $T$，那么 $\\mathcal{A}$ 在 $\\eta$ 下的矩阵 $B$ 是？","options":["$B = T A T^{-1}$","$B = T^{-1} A T$","$B = A T$"],"answer":1,"explain":"标准公式 $B = T^{-1} A T$，左逆右正！"},{"stem":"若题目满足 $\\mathcal{A}(\\varepsilon_i)=\\eta_i$ 且 $\\varepsilon\\to\\eta$ 过渡矩阵为 $T$，那么 $B$ 等于？","options":["$T^2$","$T^{-1}$","$T$"],"answer":2,"explain":"因为 $A=T$，代入 $B=T^{-1}AT = T^{-1}TT = T$！考场直接秒杀！"}]},{"id":"la-5","subject":"la","title":"5. 特征值、特征向量与相似对角化","points":15,"hitRate":90,"signal":"看到“求矩阵的特征值、特征向量、可逆矩阵 $P$ 使 $P^{-1}AP=\\Lambda$”","tags":["特征值","特征向量","相似对角化"],"predictNote":"线性变换章节必配的核心大题！全套流程就是“算行列式找根 -> 解3次齐次方程组”。","concept":"普通矩阵乘一个向量会把方向拧歪；**特征向量就是那些“被矩阵乘完后方向绝对不歪、只伸长 $\\lambda$ 倍”的倔强方向**。找到3个线性无关的倔强方向拼成 $P$，原本歪七扭八的矩阵 $A$ 在它们眼里就变成了干净的对角阵 $\\Lambda$！","steps":[{"title":"第1步：算 $|\\lambda E - A| = 0$ 求出全部特征值","body":"主对角线全写成 $(\\lambda - a_{ii})$，其余位置全取负号，尽量用行/列变换凑公因式 $(\\lambda - c)$ 再展开，**别硬展开三次多项式**！"},{"title":"第2步：把每个 $\\lambda_i$ 代入 $(\\lambda_i E - A)x = 0$ 求基础解系","body":"跟第3题齐次方程组完全一样！记住：**特征向量前面一定要写非零常数 $k\\ (k\\ne 0)$**。"},{"title":"第3步：把特征向量按列拼成 $P$，对应顺序写 $\\Lambda$","body":"如果3个特征值互不相同，一定可对角化；如果重根对应特征向量不够数（几何重数 < 代数重数），就不能对角化。"}],"trap":"拼 $P$ 和 $\\Lambda$ 时**列的顺序必须一一对应**！第一列放 $\\lambda_1$ 的特征向量，$\\Lambda$ 第一个对角元就必须写 $\\lambda_1$！另外最后把 $A$ 对角线之和（迹）加一下，看是不是等于 $\\lambda_1+\\lambda_2+\\lambda_3$，1秒验算！","original":{"question":"【高代核心母题 5】求矩阵 $A=\\begin{pmatrix}1&0&0\\\\1&2&0\\\\1&1&3\\end{pmatrix}$ 的特征值，并求可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角阵。","solution":"1. 下三角阵特征值直接读对角线：$\\lambda_1=1,\\ \\lambda_2=2,\\ \\lambda_3=3$。\n2. 分别解 $(\\lambda_i E - A)x=0$ 得特征向量 $(2,-2,-1)^T,\\ (0,1,-1)^T,\\ (0,0,1)^T$。\n3. 拼成 $P=\\begin{pmatrix}2&0&0\\\\-2&1&0\\\\-1&-1&1\\end{pmatrix}$，得 $P^{-1}AP=\\operatorname{diag}(1,2,3)$。"},"quiz":[{"stem":"算出 $3\\times 3$ 矩阵特征值后，用什么最快 1 秒验算特征值算对没有？","options":["看特征值之和是否等于矩阵 $A$ 主对角线之和（迹）","把 $A$ 平方一遍","看特征值是否全为正数"],"answer":0,"explain":"铁律：$\\lambda_1+\\lambda_2+\\lambda_3 = a_{11}+a_{22}+a_{33}$，且 $\\lambda_1\\lambda_2\\lambda_3 = |A|$！考场一秒防算错！"},{"stem":"写特征向量时，为什么必须注明 $k\\ne 0$？","options":["老师的格式癖好","因为零向量不能作为特征向量","因为 $k$ 是对角元"],"answer":1,"explain":"定义规定特征向量**必须是非零向量**，基础解系乘 $k$ 时不写 $k\\ne 0$ 会直接扣步骤分！"}]}];
+    const QUICK_CARDS = [{"cue":"看到“二次型判定正定”","action":"交叉项系数**除以2**写对称矩阵 $A$ $\\to$ 算 $\\Delta_1,\\Delta_2,\\Delta_3$ 全 $>0$"},{"cue":"看到“两组基 $\\alpha,\\beta$ 求过渡矩阵”","action":"向量**竖着放成列**，$(A\\mid B)\\to(E\\mid C)$，旧坐标 $= C \\times$ 新坐标"},{"cue":"看到“旧坐标求新坐标 $C^{-1}X$”","action":"别算 $C^{-1}$！先算 $\\delta=AX$ 再解 $(B\\mid\\delta)$ 又快又准"},{"cue":"看到“求齐次方程组解空间 / $\\operatorname{Ker}$”","action":"化行最简形，维数 $= n-r$，自由未知量取单位向量（移项变号）"},{"cue":"看到“$\\mathcal{A}(\\varepsilon_i)=\\eta_i$ 求两基下矩阵”","action":"先算过渡矩阵 $T$，直接得 $A=T$ 且 $B=T^{-1}TT=T$ 三问同答案！"},{"cue":"看到“一般换基下的变换矩阵”","action":"套死公式 $B = T^{-1} A T$，左逆右正"},{"cue":"看到“求特征值特征向量”","action":"先用迹和行列式验算特征值；特征向量必须写 $k\\ne 0$；拼 $P$ 和 $\\Lambda$ 列顺序对齐"}];
+    const RECOGNIZER_TAGS = ["二次型","正定判定","顺序主子式","两组基","过渡矩阵","坐标变换","齐次方程组","解空间基与维数","行最简形","线性变换","不同基下矩阵","特征值","特征向量","相似对角化"];
+    const CONCEPTS = [{"id":"c-la-quad","chapter":"母题 1 · 二次型","name":"二次型与赫尔维茨正定定理","linkedModule":"la-1","definition":"$n$ 元二次型 $f(x_1,\\dots,x_n)=X^T A X$（其中 $A^T=A$ 为实对称矩阵）。若对任意非零向量 $X\\ne 0$ 恒有 $X^T A X > 0$，称 $f$ 为**正定二次型**。\\n**赫尔维茨（Sylvester）定理**：$f$ 正定 $\\iff$ 对称矩阵 $A$ 的全部各阶顺序主子式 $\\Delta_1, \\Delta_2, \\dots, \\Delta_n$ 均严格大于 $0$。","intuition":"把二次型想象成一只三维大碗，正定就是“碗底朝下、不管往哪个方向走高度都往上翘”。把平方项系数填进主对角线、交叉项系数**除以 2** 填进对称位置后，从左上角 $1\\times 1$ 到 $3\\times 3$ 依次算三个行列式，只要全 $>0$，就一定是正定！","pitfall":"① 90% 的扣分点是**交叉项系数忘记除以 2**（例如 $-4x_1 x_2$ 必须在 $(1,2)$ 和 $(2,1)$ 填 $-2$）；② 半正定允许顺序主子式 $=0$，但**正定必须严格 $>0$**，哪怕有一个 $=0$ 都不是正定！"},{"id":"c-la-basis","chapter":"母题 2 · 线性空间","name":"线性空间、基、维数与过渡矩阵","linkedModule":"la-2","definition":"设 $\\alpha_1,\\dots,\\alpha_n$ 与 $\\beta_1,\\dots,\\beta_n$ 是 $n$ 维线性空间 $V$ 的两组基。若满足矩阵关系 $(\\beta_1,\\dots,\\beta_n)=(\\alpha_1,\\dots,\\alpha_n)C$（简记为 $B=AC$），则称可逆矩阵 $C=A^{-1}B$ 为由基 $\\alpha$ 到基 $\\beta$ 的**过渡矩阵**。","intuition":"“基”就是空间里的坐标尺子。考试算过渡矩阵 $C$ 只有一个固定手艺：把 $\\alpha_i$ 和 $\\beta_i$ **竖着拼成列向量矩阵** $A$ 与 $B$，写成增广矩阵 $(A\\mid B)$ 做初等行变换，把左边 $A$ 化成单位阵 $E$，右边吐出来的就是 $C$！","pitfall":"① 千万别把题干给的向量**横着放成行**！必须竖着放成列；② 记住方向口诀：**“旧基乘 $C$ 得新基”**，谁在后面 $C$ 就右乘出谁，别把 $(A\\mid B)$ 和 $(B\\mid A)$ 弄反！"},{"id":"c-la-coord","chapter":"母题 2 · 坐标变换","name":"坐标变换公式与防算错神技","linkedModule":"la-2","definition":"若由基 $\\alpha$ 到基 $\\beta$ 的过渡矩阵为 $C$（即 $B=AC$），同一向量 $\\gamma$ 在基 $\\alpha$ 下的坐标列向量为 $X$、在基 $\\beta$ 下的坐标列向量为 $Y$，则坐标变换公式为：$$X = C Y \\quad\\Longleftrightarrow\\quad Y = C^{-1} X$$","intuition":"同一个向量在空间里没动，只是换了把尺子量它。尺子变长 2 倍，量出来的刻度反而缩小一半——所以**坐标变换公式的方向跟基变换刚好相反**：旧坐标 $= C \\times$ 新坐标！","pitfall":"已知旧坐标 $X$ 求新坐标 $Y=C^{-1}X$ 时，**千万别傻傻去求大数字矩阵 $C$ 的逆**！直接算原向量 $\\delta = A X$，再对 $(B\\mid \\delta)$ 做初等行变换一步解出 $Y$，数字小三倍还不算错！"},{"id":"c-la-ker","chapter":"母题 3 · 解空间与核","name":"齐次方程组解空间、核与值域","linkedModule":"la-3","definition":"齐次线性方程组 $A_{m\\times n}X=0$ 的全体解构成 $\\mathbb{R}^n$ 的子空间（即**解空间**，也是线性变换 $\\mathcal{A}$ 的**核 $\\operatorname{Ker}\\mathcal{A}$**），其维数为 $\\dim(\\operatorname{Ker}\\mathcal{A}) = n - r(A)$。\\n线性变换的**值域 $\\operatorname{Im}\\mathcal{A}$** 由 $A$ 的列向量张成，维数为 $r(A)$，满足维数公式：$\\dim\\operatorname{Ker}\\mathcal{A} + \\dim\\operatorname{Im}\\mathcal{A} = n$。","intuition":"有 $n$ 个未知数、$r$ 个真正管用的独立方程，就还剩 $n-r$ 个可以随便拧的“自由开关”（自由未知量）。把行最简形化出来，让自由开关轮流取 $(1,0,\\dots),(0,1,\\dots)$，回代就是解空间的一组基！","pitfall":"① 化完行最简形回代写基向量时，**移项一定要变号**！② 若题目问**值域 $\\operatorname{Im}\\mathcal{A}$** 的基，必须从**原矩阵 $A$** 里挑极大线性无关列，千万别取行变换之后的列！"},{"id":"c-la-sim","chapter":"母题 4-5 · 线性变换","name":"不同基下变换矩阵与相似对角化","linkedModule":"la-4","definition":"设线性变换 $\\mathcal{A}$ 在基 $\\varepsilon$ 下的矩阵为 $A$，由 $\\varepsilon$ 到 $\\eta$ 的过渡矩阵为 $T$（即 $\\eta=\\varepsilon T$），则 $\\mathcal{A}$ 在基 $\\eta$ 下的矩阵为 $B = T^{-1} A T$（相似变换）。\\n若存在可逆矩阵 $P$ 使 $P^{-1}AP = \\Lambda = \\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$，则称 $A$ 可相似对角化，$P$ 的第 $i$ 列是对应特征值 $\\lambda_i$ 的非零特征向量（满足 $A p_i = \\lambda_i p_i$）。","intuition":"同一个线性变换换了坐标系，矩阵变成 $T^{-1}AT$。如果专门挑 3 个“被矩阵乘完只伸长不转弯”的倔强方向（特征向量）当新基，矩阵 $A$ 就会被洗成干干净净的对角阵 $\\Lambda$！","pitfall":"① 若题目直接定义 $\\mathcal{A}(\\varepsilon_i)=\\eta_i$，则 $A=T$ 且 **$B=T^{-1}TT=T$**，三问同一个矩阵直接秒杀！② 算完特征值务必用**对角线之和（迹）与行列式** 1 秒验算；③ 特征向量一定要写 **$k\\ne 0$**，且 $P$ 与 $\\Lambda$ 的列顺序必须一一对应！"}];
+
+    const DEFAULT_HOMEWORK = [
+      { id: 'la-hw-1', text: '【母题1】手算一遍判定二次型正定（记住交叉项除以2）', kind: '计算题-必刷', moduleId: 'la-1', done: false },
+      { id: 'la-hw-2', text: '【母题2】用 (A|B)->(E|C) 算一遍过渡矩阵和 BY=δ 速算法', kind: '计算题-必刷', moduleId: 'la-2', done: false },
+      { id: 'la-hw-3', text: '【母题3】齐次方程组化行最简形求基与维数', kind: '计算题-必刷', moduleId: 'la-3', done: false },
+      { id: 'la-hw-4', text: '【母题4】线性变换在两组基下的矩阵（记住 B=T^{-1}AT）', kind: '计算题-必刷', moduleId: 'la-4', done: false }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            tab: parsed.tab || 'study',
+            activeModuleId: null,
+            predictSubTab: parsed.predictSubTab || 'heat',
+            status: parsed.status || {},
+            conceptSearch: '',
+            homework: Array.isArray(parsed.homework) ? parsed.homework : DEFAULT_HOMEWORK.slice(),
+            selectedTags: []
+          };
+        }
+      } catch (e) {}
+      return {
+        tab: 'study',
+        activeModuleId: null,
+        predictSubTab: 'heat',
+        status: {},
+        conceptSearch: '',
+        homework: DEFAULT_HOMEWORK.slice(),
+        selectedTags: []
+      };
+    }
+
+    let state = loadState();
+    let currentVariant = {};
+    let currentMode = {};
+    let quizAnswers = {};
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          tab: state.tab,
+          predictSubTab: state.predictSubTab,
+          status: state.status,
+          homework: state.homework
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRich(str) {
+      return escHtml(str)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\\n(?![a-zA-Z])|\r?\n/g, '<br/>');
+    }
+
+    function triggerMath() {
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(document.getElementById('app'), {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function computeStats() {
+      let earned = 0;
+      MODULES.forEach(m => {
+        if (state.status[m.id] === 'done') earned += m.points;
+      });
+      return {
+        earned,
+        maxScore: SUBJECT_CFG.maxScore,
+        passLine: SUBJECT_CFG.passLine,
+        safeLine: SUBJECT_CFG.safeLine
+      };
+    }
+
+    function getDynamicHitRate(mod) {
+      const linkedCount = state.homework.filter(h => h.moduleId === mod.id && h.kind === '计算题-必刷').length;
+      return Math.min(99, mod.hitRate + linkedCount);
+    }
+
+    function updateHeader() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+
+      const stats = computeStats();
+      const scoreVal = document.getElementById('score-val');
+      const scoreMax = document.getElementById('score-max');
+      const badge = document.getElementById('score-badge');
+      const fill = document.getElementById('progress-fill');
+
+      scoreVal.textContent = stats.earned;
+      scoreMax.textContent = stats.maxScore;
+      const pct = Math.min(100, Math.round((stats.earned / stats.maxScore) * 100));
+      fill.style.width = pct + '%';
+
+      const m55 = Math.round((stats.passLine / stats.maxScore) * 100);
+      const m70 = Math.round((stats.safeLine / stats.maxScore) * 100);
+      document.getElementById('marker-55').style.left = m55 + '%';
+      const marker70 = document.getElementById('marker-70');
+      marker70.style.left = Math.min(96, m70) + '%';
+      marker70.querySelector('.marker-label').textContent = stats.safeLine + '分(稳)';
+
+      if (stats.earned >= stats.passLine) {
+        scoreVal.classList.add('safe');
+        fill.classList.add('passed');
+        badge.classList.add('passed');
+        badge.textContent = stats.earned >= stats.safeLine ? '已稳过70分线！' : '已过55捞线！继续加码';
+      } else {
+        scoreVal.classList.remove('safe');
+        fill.classList.remove('passed');
+        badge.classList.remove('passed');
+        badge.textContent = `距55分稳捞线还差 ${stats.passLine - stats.earned} 分`;
+      }
+    }
+
+    window.switchTab = function (tab) {
+      state.tab = tab;
+      if (tab !== 'study') state.activeModuleId = null;
+      saveState();
+      render();
+    };
+
+    window.resetProgress = function () {
+      if (!confirm('确定要清空高代速通体验版的通关得分和标红记录吗？')) return;
+      state.status = {};
+      saveState();
+      showToast('已重置通关进度');
+      render();
+    };
+
+    window.openModule = function (id) {
+      const m = MODULES.find(x => x.id === id);
+      if (!m) return;
+      state.tab = 'study';
+      state.activeModuleId = id;
+      if (!currentVariant[id]) {
+        currentVariant[id] = {
+          isOriginal: true,
+          question: m.original.question,
+          solution: m.original.solution
+        };
+      }
+      if (!currentMode[id]) currentMode[id] = 'practice';
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.closeModule = function () {
+      state.activeModuleId = null;
+      render();
+    };
+
+    window.toggleConcept = function (btn) {
+      const body = btn.nextElementSibling;
+      const open = body.classList.toggle('open');
+      const arrow = btn.querySelector('.arrow');
+      if (arrow) arrow.textContent = open ? '▲ 收起' : '▼ 展开';
+    };
+
+    window.toggleStep = function (btn) {
+      const body = btn.nextElementSibling;
+      const open = body.classList.toggle('open');
+      const tag = btn.querySelector('.hint-tag');
+      if (tag) tag.textContent = open ? '点击盖上' : '先想3秒，点开核对';
+    };
+
+    window.setDetailMode = function (id, mode) {
+      currentMode[id] = mode;
+      render();
+    };
+
+    window.generateNewVariant = function (id) {
+      const gen = window.MathEngine.generators[id];
+      if (!gen) return;
+      const res = gen();
+      currentVariant[id] = {
+        isOriginal: false,
+        question: res.question,
+        solution: res.solution
+      };
+      render();
+      showToast('已换好一组纯整数可整算的新数字！');
+    };
+
+    window.restoreOriginalVariant = function (id) {
+      const m = MODULES.find(x => x.id === id);
+      if (!m) return;
+      currentVariant[id] = {
+        isOriginal: true,
+        question: m.original.question,
+        solution: m.original.solution
+      };
+      render();
+    };
+
+    window.toggleSolution = function () {
+      const box = document.getElementById('practice-solution');
+      if (box) box.classList.toggle('open');
+    };
+
+    window.markModule = function (id, verdict) {
+      const m = MODULES.find(x => x.id === id);
+      state.status[id] = verdict;
+      saveState();
+      showToast(verdict === 'done' ? `✅ 已锁定 +${m.points} 分！` : '❌ 已标红回炉，稍后再练一遍');
+      render();
+    };
+
+    window.selectQuizOption = function (modId, qIdx, optIdx) {
+      quizAnswers[`${modId}_${qIdx}`] = optIdx;
+      render();
+    };
+
+    window.toggleTag = function (tag) {
+      const idx = state.selectedTags.indexOf(tag);
+      if (idx >= 0) state.selectedTags.splice(idx, 1);
+      else state.selectedTags.push(tag);
+      render();
+    };
+
+    window.setPredictSubTab = function (sub) {
+      state.predictSubTab = sub;
+      saveState();
+      render();
+    };
+
+    window.updateConceptSearch = function (val) {
+      state.conceptSearch = val;
+      render();
+      const el = document.getElementById('concept-search-input');
+      if (el) {
+        el.focus();
+        try { el.setSelectionRange(val.length, val.length); } catch (e) {}
+      }
+    };
+
+    window.addHomework = function () {
+      const input = document.getElementById('hw-input');
+      const kind = document.getElementById('hw-kind').value;
+      const moduleId = document.getElementById('hw-module').value;
+      const raw = (input.value || '').trim();
+      if (!raw) { showToast('先输入题号或内容（支持多行批量粘贴）'); return; }
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      lines.forEach((line, i) => {
+        state.homework.unshift({
+          id: 'hw-' + Date.now() + '-' + i,
+          text: line,
+          kind,
+          moduleId: moduleId || '',
+          done: false
+        });
+      });
+      input.value = '';
+      saveState();
+      showToast(`已添加 ${lines.length} 条任务`);
+      render();
+    };
+
+    window.toggleHomeworkDone = function (id) {
+      const item = state.homework.find(h => h.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        render();
+      }
+    };
+
+    window.deleteHomework = function (id) {
+      state.homework = state.homework.filter(h => h.id !== id);
+      saveState();
+      render();
+    };
+
+    window.exportHomeworkJson = function () {
+      const box = document.getElementById('hw-json-box');
+      if (!box) return;
+      box.value = JSON.stringify({ status: state.status, homework: state.homework }, null, 2);
+      showToast('已导出到下方文本框，可全选复制备份');
+    };
+
+    window.importHomeworkJson = function () {
+      const box = document.getElementById('hw-json-box');
+      if (!box || !box.value.trim()) { showToast('先把JSON粘贴到文本框里'); return; }
+      try {
+        const obj = JSON.parse(box.value.trim());
+        if (Array.isArray(obj)) {
+          state.homework = obj;
+        } else if (obj && typeof obj === 'object') {
+          if (obj.status) state.status = obj.status;
+          if (Array.isArray(obj.homework)) state.homework = obj.homework;
+        } else {
+          throw new Error('bad json');
+        }
+        saveState();
+        showToast('成功导入进度与清单！');
+        render();
+      } catch (e) {
+        showToast('JSON 格式有误，请检查');
+      }
+    };
+
+    function renderStudyList() {
+      const tip = '高代核心秘籍：全部大题吃同一个基本功——<strong>矩阵初等行变换</strong>。交叉项除以 2、向量竖着放、$B=T^{-1}AT$ 记稳直接过线！只看讲解<strong>不加分</strong>，草稿纸算完点“一遍算对”才锁定分数。';
+
+      const cardsHtml = MODULES.map(m => {
+        const st = state.status[m.id];
+        const cls = st === 'done' ? 'mastered' : (st === 'retry' ? 'retry' : '');
+        const statusPill = st === 'done'
+          ? '<span class="pill pill-status-done">✅ 已锁定</span>'
+          : (st === 'retry' ? '<span class="pill pill-status-retry">❌ 待回炉</span>' : '<span class="pill pill-status-todo">未解锁</span>');
+        const hit = getDynamicHitRate(m);
+        return `
+          <div class="module-card ${cls}" onclick="openModule('${m.id}')">
+            <div class="card-top">
+              <div class="card-title">${escHtml(m.title)}</div>
+              ${statusPill}
+            </div>
+            <div class="card-signal">${formatRich(m.signal)}</div>
+            <div class="card-tags">
+              <span class="pill pill-score">+${m.points} 分</span>
+              <span class="pill pill-hit">🔥 命中率 ${hit}%</span>
+              <span class="pill pill-status-todo">🎲 支持无限换数</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const demoNote = `
+        <div class="demo-note">
+          ✨ 本页为<strong>【高代速通体验版】</strong>（全 5 大核心母题完全开放，纯整数逆向构造验算）。觉得顺手、想把自己的其他科目 PPT / 学习通题库也做成同款手机网页，欢迎在交流群里聊聊～
+        </div>
+      `;
+
+      return `<div class="section-tip">${tip}</div>${cardsHtml}${demoNote}`;
+    }
+
+    function renderModuleDetail() {
+      const m = MODULES.find(x => x.id === state.activeModuleId);
+      if (!m) return renderStudyList();
+
+      const mode = currentMode[m.id] || 'practice';
+      const v = currentVariant[m.id] || { isOriginal: true, question: m.original.question, solution: m.original.solution };
+      const st = state.status[m.id];
+      const hit = getDynamicHitRate(m);
+
+      const stepsHtml = m.steps.map(s => `
+        <div class="step-card">
+          <button class="step-header" onclick="toggleStep(this)">
+            <span>${formatRich(s.title)}</span>
+            <span class="hint-tag">先想3秒，点开核对</span>
+          </button>
+          <div class="step-body">${formatRich(s.body)}</div>
+        </div>
+      `).join('');
+
+      let testBody = '';
+      if (mode === 'quiz') {
+        testBody = m.quiz.map((q, qi) => {
+          const picked = quizAnswers[`${m.id}_${qi}`];
+          const answered = picked !== undefined;
+          const optsHtml = q.options.map((opt, oi) => {
+            let cls = '';
+            if (answered) {
+              if (oi === q.answer) cls = 'correct';
+              else if (oi === picked) cls = 'wrong';
+            }
+            return `<button class="quiz-opt ${cls}" onclick="selectQuizOption('${m.id}', ${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${formatRich(opt)}</button>`;
+          }).join('');
+          return `
+            <div class="quiz-q">
+              <div class="quiz-stem">Q${qi + 1}. ${formatRich(q.stem)}</div>
+              ${optsHtml}
+              ${answered ? `<div class="quiz-explain">${picked === q.answer ? '✅ 选对了！' : '❌ 踩坑了！'}${formatRich(q.explain)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      } else {
+        testBody = `
+          <div class="problem-toolbar">
+            <button class="btn btn-primary" onclick="generateNewVariant('${m.id}')">🎲 换一组新数字</button>
+            ${!v.isOriginal ? `<button class="btn btn-outline" onclick="restoreOriginalVariant('${m.id}')">↩ 切回真题原题</button>` : ''}
+            <button class="btn btn-outline" onclick="toggleSolution()">👁 查看/隐藏步骤</button>
+          </div>
+          <div class="problem-box math-block">
+            <div style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:6px;">
+              ${v.isOriginal ? '📌 经典母题原题' : '🎲 逆向构造可整算改编题（保证纯整数/整式答案）'}
+            </div>
+            ${formatRich(v.question)}
+          </div>
+          <div id="practice-solution" class="solution-box math-block">
+            <div style="font-weight:700;color:var(--success);margin-bottom:6px;">✅ 核对标准步骤与答案：</div>
+            ${formatRich(v.solution)}
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">拿草稿纸真算完再诚实自评（直接决定通关条分数）：</div>
+          <div class="verdict-row">
+            <button class="btn btn-success" onclick="markModule('${m.id}', 'done')">✅ 一遍算对（锁定+${m.points}分）</button>
+            <button class="btn btn-danger" onclick="markModule('${m.id}', 'retry')">❌ 算错/卡壳（标红回炉）</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="back-bar">
+          <button class="back-btn" onclick="closeModule()">← 返回题型列表</button>
+          <span class="pill ${st === 'done' ? 'pill-status-done' : (st === 'retry' ? 'pill-status-retry' : 'pill-score')}">
+            ${st === 'done' ? '✅ 已锁定 ' + m.points + ' 分' : (st === 'retry' ? '❌ 回炉中' : '本题 +' + m.points + ' 分')}
+          </span>
+        </div>
+
+        <div class="detail-box">
+          <h2 style="margin:0 0 6px;font-size:18px;">${escHtml(m.title)}</h2>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>暗号：</strong>${formatRich(m.signal)}</div>
+          <div style="font-size:12.5px;color:#c2410c;background:#fff7ed;padding:7px 10px;border-radius:8px;">
+            🔥 <strong>预测命中 ${hit}%</strong> · ${formatRich(m.predictNote)}
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <button class="concept-toggle" onclick="toggleConcept(this)">
+            <span>💡 30秒大白话懂概念（记不住套路时点我看原理）</span>
+            <span class="arrow">▼ 展开</span>
+          </button>
+          <div class="concept-body">${formatRich(m.concept)}</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="box-heading">🪜 死套路步骤翻牌</div>
+          ${stepsHtml}
+          <div class="trap-box"><strong>⚠️ 考场防踩坑：</strong>${formatRich(m.trap)}</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="box-heading">📝 验收测试（双模式）</div>
+          <div class="mode-tabs">
+            <button class="mode-tab ${mode === 'practice' ? 'active' : ''}" onclick="setDetailMode('${m.id}', 'practice')">✍️ 草稿纸换数实战</button>
+            <button class="mode-tab ${mode === 'quiz' ? 'active' : ''}" onclick="setDetailMode('${m.id}', 'quiz')">⚡ 碎片快问快答</button>
+          </div>
+          ${testBody}
+        </div>
+      `;
+    }
+
+    function renderDiagnoseTab() {
+      const tagsHtml = RECOGNIZER_TAGS.map(t => {
+        const sel = state.selectedTags.includes(t) ? 'selected' : '';
+        return `<button class="feat-tag ${sel}" onclick="toggleTag('${escHtml(t)}')">${escHtml(t)}</button>`;
+      }).join('');
+
+      let matches = MODULES;
+      if (state.selectedTags.length > 0) {
+        matches = MODULES
+          .map(m => {
+            const score = state.selectedTags.reduce((s, t) => s + (m.tags.includes(t) ? 1 : 0), 0);
+            return { m, score };
+          })
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score || b.m.points - a.m.points)
+          .map(x => x.m);
+      }
+
+      const resHtml = matches.length === 0
+        ? '<div class="empty-msg">没有同时匹配这些特征的高代题型，试试少选一个标签！</div>'
+        : matches.map(m => `
+            <div class="module-card" onclick="openModule('${m.id}')">
+              <div class="card-top">
+                <div class="card-title">${escHtml(m.title)}</div>
+                <span class="pill pill-score">+${m.points} 分</span>
+              </div>
+              <div class="card-signal">${formatRich(m.signal)}</div>
+              <div class="card-tags">
+                ${m.tags.map(t => `<span class="pill pill-status-todo">${escHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+          `).join('');
+
+      return `
+        <div class="section-tip">做题卡住不知道考哪一招？点选 1～3 个题目特征标签，0.1秒定位死套路模板！</div>
+        <div class="detail-box">
+          <div class="box-heading">
+            <span>点选题目特征标签</span>
+            ${state.selectedTags.length ? `<button class="reset-btn" onclick="state.selectedTags=[];render();">清空标签</button>` : ''}
+          </div>
+          <div class="tag-cloud">${tagsHtml}</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px;">
+          ${state.selectedTags.length ? `匹配到 ${matches.length} 个核心母题（点击直达套路卡）：` : '全部高代/线代可识别题型：'}
+        </div>
+        ${resHtml}
+      `;
+    }
+
+    function renderPredictTab() {
+      const sub = state.predictSubTab;
+      const mods = MODULES.slice().sort((a, b) => getDynamicHitRate(b) - getDynamicHitRate(a) || b.points - a.points);
+
+      const switcher = `
+        <div class="mode-tabs" style="margin-bottom:14px;">
+          <button class="mode-tab ${sub === 'heat' ? 'active' : ''}" onclick="setPredictSubTab('heat')">📊 考点预测</button>
+          <button class="mode-tab ${sub === 'concepts' ? 'active' : ''}" onclick="setPredictSubTab('concepts')">📖 概念定义库</button>
+          <button class="mode-tab ${sub === 'cheat' ? 'active' : ''}" onclick="setPredictSubTab('cheat')">⚡ 急救卡</button>
+        </div>
+      `;
+
+      if (sub === 'heat') {
+        const rows = mods.map(m => {
+          const hit = getDynamicHitRate(m);
+          return `
+            <div class="heat-row" onclick="openModule('${m.id}')" style="cursor:pointer;">
+              <div class="heat-label">
+                <span>${escHtml(m.title)}</span>
+                <span style="color:#ea580c;">命中 ${hit}% · 占 ${m.points} 分</span>
+              </div>
+              <div class="heat-bar-bg">
+                <div class="heat-bar-fill" style="width:${hit}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          ${switcher}
+          <div class="section-tip">按《高等代数 / 线性代数》期末核心母题命中率与分值占比排序（满分覆盖 75 分核心计算大题），点击条目直达练习！</div>
+          <div class="detail-box">${rows}</div>
+        `;
+      }
+
+      if (sub === 'concepts') {
+        const kw = (state.conceptSearch || '').trim().toLowerCase();
+        const filtered = CONCEPTS.filter(c => {
+          if (!kw) return true;
+          return (c.name + c.chapter + c.definition + c.intuition + c.pitfall).toLowerCase().includes(kw);
+        });
+
+        const listHtml = filtered.length === 0
+          ? '<div class="empty-msg">没搜到相关概念，换个关键词试试（如：二次型、过渡矩阵、核、相似）</div>'
+          : filtered.map(c => `
+              <div class="detail-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <div style="font-size:15.5px;font-weight:800;color:var(--primary);">${escHtml(c.name)}</div>
+                  <span class="pill pill-status-todo">${escHtml(c.chapter)}</span>
+                </div>
+                <div class="concept-def-block math-block"><strong>📐 定义与定理：</strong><br/>${formatRich(c.definition)}</div>
+                <div class="concept-intuit-block math-block"><strong>💡 大白话理解：</strong><br/>${formatRich(c.intuition)}</div>
+                <div class="trap-box" style="margin-top:8px;"><strong>⚠️ 考场注意点：</strong>${formatRich(c.pitfall)}</div>
+                ${c.linkedModule ? `
+                  <button class="btn btn-outline" style="width:100%;margin-top:10px;border-color:var(--primary);color:var(--primary);" onclick="openModule('${c.linkedModule}')">
+                    🔗 去练习对应母题与随机换数题
+                  </button>
+                ` : ''}
+              </div>
+            `).join('');
+
+        return `
+          ${switcher}
+          <div class="section-tip">高代下册（线性空间、线性变换、二次型）最核心的 5 组定义与定理，彻底讲透概念和防踩坑点！</div>
+          <div style="margin-bottom:12px;">
+            <input id="concept-search-input" class="input" type="search" value="${escHtml(state.conceptSearch)}" oninput="updateConceptSearch(this.value)" placeholder="🔍 搜定义或定理，如：正定、过渡矩阵、坐标、核、相似..." />
+          </div>
+          ${listHtml}
+        `;
+      }
+
+      const cards = QUICK_CARDS.map((c, idx) => `
+        <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:13.5px;font-weight:700;color:var(--primary);">${idx + 1}. ${formatRich(c.cue)}</div>
+          <div style="font-size:13.5px;margin-top:3px;">👉 ${formatRich(c.action)}</div>
+        </div>
+      `).join('');
+
+      return `
+        ${switcher}
+        <div class="section-tip">考前坐在考场门口最后 10 分钟只看这一页，建立“看见关键词 $\\to$ 肌肉反射写第一步”的本能！</div>
+        <div class="detail-box">${cards}</div>
+      `;
+    }
+
+    function renderHomeworkTab() {
+      const modOpts = '<option value="">-- 可选：关联对应考点模块（自动加权预测） --</option>' +
+        MODULES.map(m => `<option value="${m.id}">${escHtml(m.title)} (+${m.points}分)</option>`).join('');
+
+      const listHtml = state.homework.length === 0
+        ? '<div class="empty-msg">还没有录入勾选题，可在上方添加你们老师勾的高代作业题号~</div>'
+        : state.homework.map(h => {
+            const linked = MODULES.find(m => m.id === h.moduleId);
+            return `
+              <div class="hw-item ${h.done ? 'done' : ''}">
+                <input type="checkbox" class="hw-check" ${h.done ? 'checked' : ''} onchange="toggleHomeworkDone('${h.id}')" />
+                <div class="hw-main">
+                  <div class="hw-title">${escHtml(h.text)}</div>
+                  <div class="hw-sub">
+                    <span class="pill ${h.kind.startsWith('计算') ? 'pill-score' : 'pill-status-todo'}">${escHtml(h.kind)}</span>
+                    ${linked ? `<span class="pill pill-hit" style="cursor:pointer;" onclick="openModule('${linked.id}')">🔗 ${escHtml(linked.title)}</span>` : ''}
+                  </div>
+                </div>
+                <button class="reset-btn" onclick="deleteHomework('${h.id}')">删</button>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="section-tip">把你们自己高代课老师勾的题号或笔记任务录在这里，关联对应母题后还能动态打卡并同步推高考点预测权重！</div>
+        <div class="detail-box">
+          <div class="box-heading">➕ 添加高代练习 / 勾选题</div>
+          <div class="form-grid">
+            <textarea id="hw-input" class="textarea" placeholder="支持多行批量粘贴，例如：&#10;第六章 线性空间基与维数 第3题&#10;第七章 线性变换矩阵 第5题"></textarea>
+            <select id="hw-kind" class="select">
+              <option value="计算题-必刷">计算题-必刷（优先吃透）</option>
+              <option value="证明题-跳过">证明题-先跳过（保底策略）</option>
+            </select>
+            <select id="hw-module" class="select">${modOpts}</select>
+            <button class="btn btn-primary" onclick="addHomework()">保存勾选题目</button>
+          </div>
+        </div>
+        <div class="detail-box">
+          <div class="box-heading">
+            <span>📋 高代练习清单（已完成 ${state.homework.filter(x => x.done).length} / ${state.homework.length}）</span>
+          </div>
+          ${listHtml}
+        </div>
+        <div class="detail-box">
+          <div class="box-heading">💾 进度导入 / 导出备份</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="exportHomeworkJson()">导出当前进度</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="importHomeworkJson()">从文本框导入</button>
+          </div>
+          <textarea id="hw-json-box" class="textarea" placeholder="点击导出可复制JSON备份；换设备可直接粘进来恢复"></textarea>
+        </div>
+      `;
+    }
+
+    window.render = function () {
+      updateHeader();
+      const app = document.getElementById('app');
+      if (state.tab === 'study') {
+        app.innerHTML = state.activeModuleId ? renderModuleDetail() : renderStudyList();
+      } else if (state.tab === 'diagnose') {
+        app.innerHTML = renderDiagnoseTab();
+      } else if (state.tab === 'predict') {
+        app.innerHTML = renderPredictTab();
+      } else if (state.tab === 'homework') {
+        app.innerHTML = renderHomeworkTab();
+      }
+      triggerMath();
+    };
+
+    window.state = state;
+    window.__APP_DATA__ = { MODULES, QUICK_CARDS, RECOGNIZER_TAGS, CONCEPTS };
+    render();
+  })();
+  </script>
+
+  <!-- KaTeX Loader with BootCDN primary + jsDelivr automatic fallback -->
+  <script>
+    (function () {
+      function loadScript(src, onload, onerror) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.crossOrigin = 'anonymous';
+        s.onload = onload;
+        s.onerror = onerror;
+        document.body.appendChild(s);
+      }
+
+      function rerenderMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.getElementById('app'), {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function loadAutoRender(baseUrl, fallbackBase) {
+        loadScript(
+          baseUrl + '/contrib/auto-render.min.js',
+          rerenderMath,
+          function () {
+            if (fallbackBase) {
+              loadScript(fallbackBase + '/contrib/auto-render.min.js', rerenderMath);
+            }
+          }
+        );
+      }
+
+      var bootBase = 'https://cdn.bootcdn.net/ajax/libs/KaTeX/0.16.11';
+      var jsdBase = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
+
+      loadScript(
+        bootBase + '/katex.min.js',
+        function () { loadAutoRender(bootBase, jsdBase); },
+        function () {
+          var css = document.getElementById('katex-css');
+          if (css) css.href = jsdBase + '/katex.min.css';
+          loadScript(jsdBase + '/katex.min.js', function () {
+            loadAutoRender(jsdBase, null);
+          });
+        }
+      );
+    })();
+  </script>
+</body>
+</html>
